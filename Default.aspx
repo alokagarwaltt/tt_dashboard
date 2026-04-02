@@ -4,421 +4,323 @@
 <head runat="server">
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ATS Admin — Execution Hub</title>
-    <!-- Google Fonts & Icons -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-    <link rel="stylesheet" href="styles.css" />
+    <title>ATS Admin Dashboard | Hiring Storyboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+    <link rel="stylesheet" href="styles.css?v=20260331-5" />
 </head>
 <body>
     <form id="form1" runat="server">
-        <div class="dashboard-wrapper">
-            
-            <!-- Sidebar (Freshteam/Zoho Style) -->
-            <aside class="sidebar">
-                <div class="sidebar-logo">
-                    <i class="fa-solid fa-layer-group me-2"></i> HR Suite
-                </div>
-                
-                <nav class="sidebar-nav">
-                    <div class="nav-section-title">Execution</div>
-                    <div class="nav-item active">
-                        <i class="fa-solid fa-desktop"></i>
-                        <span>Dashboard</span>
+        <div class="app-shell">
+            <main class="app-main">
+                <header class="tt-navbar">
+                    <div class="tt-brand-wrap">
+                        <img src="https://www.talentrackr.com/assets/img/clientimg/logo-dark.png" alt="Talentrackr" class="tt-brand-logo" />
                     </div>
-                    <div class="nav-item">
-                        <i class="fa-solid fa-list-check"></i>
-                        <span>My Tasks</span>
-                        <span class="nav-badge">5</span>
+                    <div class="tt-nav-actions">
+                        <button type="button" class="tt-nav-btn">Admin</button>
+                        <button type="button" class="tt-nav-btn">Vendors</button>
+                        <button type="button" class="tt-nav-btn">BU</button>
+                        <button type="button" class="tt-nav-btn">Candidates</button>
+                        <button type="button" class="tt-nav-btn">Requisitions</button>
+                        <button type="button" class="tt-nav-btn">Users</button>
+                        <button type="button" class="tt-nav-btn">Reports</button>
+                        <button type="button" class="tt-nav-btn">Onboarding</button>
+                        <button type="button" class="tt-nav-btn">Approvals</button>
                     </div>
-                    <div class="nav-item">
-                        <i class="fa-solid fa-calendar-check"></i>
-                        <span>Interviews</span>
-                    </div>
-                    
-                    <div class="nav-section-title mt-4">Recruitment</div>
-                    <div class="nav-item">
-                        <i class="fa-solid fa-briefcase"></i>
-                        <span>Jobs</span>
-                    </div>
-                    <div class="nav-item">
-                        <i class="fa-solid fa-users"></i>
-                        <span>Candidates</span>
-                    </div>
-                    <div class="nav-item">
-                        <i class="fa-solid fa-file-contract"></i>
-                        <span>Offers</span>
-                    </div>
-
-                    <div class="nav-section-title mt-4">Analytics</div>
-                    <div class="nav-item">
-                        <i class="fa-solid fa-chart-pie"></i>
-                        <span>Reports</span>
-                    </div>
-                    <div class="nav-item">
-                        <i class="fa-solid fa-handshake"></i>
-                        <span>Vendors</span>
-                    </div>
-                </nav>
-            </aside>
-
-            <!-- Main Workspace -->
-            <main class="main-area">
-                
-                <!-- Top Header -->
-                <header class="top-header">
-                    <div class="header-search">
-                        <i class="fa-solid fa-magnifying-glass text-muted"></i>
-                        <input type="text" placeholder="Search candidates, jobs or requisitions..." />
-                    </div>
-                    <div class="header-actions">
-                        <button type="button" class="icon-btn"><i class="fa-solid fa-plus"></i></button>
-                        <button type="button" class="icon-btn">
-                            <i class="fa-regular fa-bell"></i>
-                            <span class="badge-dot"></span>
-                        </button>
-                        <div class="user-profile">
-                            <div class="avatar">AK</div>
-                            <span class="fw-bold" style="font-size: 0.875rem">Amit Kumar</span>
-                            <i class="fa-solid fa-angle-down text-muted" style="font-size: 0.75rem"></i>
-                        </div>
+                    <div class="tt-support-wrap">
+                        <div class="tt-support-title">Support Talentrackr</div>
+                        <div class="tt-support-role">(Admin)</div>
                     </div>
                 </header>
 
-                <div class="dashboard-content">
-
-                    <!-- Welcome & Quick Export -->
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
-                        <div>
-                            <h1 style="font-size: 1.25rem;">Execution Control Center</h1>
-                            <div style="color: var(--gray-600); font-size: 0.875rem; margin-top: 0.25rem;">Snapshot of hiring operations and pending approvals.</div>
+                <section class="filter-strip container-fluid">
+                    <div class="row g-2 align-items-end">
+                        <div class="col-12 col-md-3 col-xl-2">
+                            <label class="filter-label" for="dateRangeFilter">Date Range</label>
+                            <select id="dateRangeFilter" class="form-select form-select-sm">
+                                <option value="7d">Last 7 days</option>
+                                <option value="30d" selected>Last 30 days</option>
+                                <option value="90d">Last 90 days</option>
+                                <option value="custom">Custom range</option>
+                            </select>
                         </div>
-                        <button type="button" class="action-btn" style="background: var(--primary); color: white; border-color: var(--primary)">
-                            <i class="fa-solid fa-download me-2"></i> Export Report
-                        </button>
-                    </div>
-
-                    <!-- 1. SMART KPI ROW -->
-                    <div class="kpi-row">
-                        <div class="kpi-card">
-                            <div class="kpi-title">Open Jobs</div>
-                            <div class="kpi-value">34</div>
-                            <div class="kpi-trend up"><i class="fa-solid fa-arrow-up"></i> 12% <span class="kpi-subtext">vs last week</span></div>
+                        <div class="col-12 col-md-3 col-xl-2">
+                            <label class="filter-label" for="departmentFilter">Department</label>
+                            <select id="departmentFilter" class="form-select form-select-sm">
+                                <option value="all" selected>All Departments</option>
+                                <option value="engineering">Engineering</option>
+                                <option value="product">Product</option>
+                                <option value="design">Design</option>
+                                <option value="operations">Operations</option>
+                            </select>
                         </div>
-                        <div class="kpi-card">
-                            <div class="kpi-title">Total Candidates</div>
-                            <div class="kpi-value">845</div>
-                            <div class="kpi-trend up"><i class="fa-solid fa-arrow-up"></i> 5% <span class="kpi-subtext">vs last week</span></div>
+                        <div class="col-12 col-md-auto d-flex align-items-end">
+                            <button id="applyFiltersBtn" type="button" class="btn btn-sm btn-primary me-2">Apply Filters</button>
+                            <button id="resetFiltersBtn" type="button" class="btn btn-sm btn-outline-secondary">Reset</button>
                         </div>
-                        <div class="kpi-card">
-                            <div class="kpi-title">In Pipeline</div>
-                            <div class="kpi-value">210</div>
-                            <div class="kpi-trend neutral"><i class="fa-solid fa-minus"></i> 0% <span class="kpi-subtext">steady</span></div>
+                        <div class="col-6 col-md-3 col-xl-2 custom-date-wrap d-none">
+                            <label class="filter-label" for="startDateFilter">Start Date</label>
+                            <input id="startDateFilter" type="date" class="form-control form-control-sm" />
                         </div>
-                        <div class="kpi-card">
-                            <div class="kpi-title">Offers Released</div>
-                            <div class="kpi-value">18</div>
-                            <div class="kpi-trend up"><i class="fa-solid fa-arrow-up"></i> +4 <span class="kpi-subtext">this month</span></div>
+                        <div class="col-6 col-md-3 col-xl-2 custom-date-wrap d-none">
+                            <label class="filter-label" for="endDateFilter">End Date</label>
+                            <input id="endDateFilter" type="date" class="form-control form-control-sm" />
                         </div>
-                        <div class="kpi-card">
-                            <div class="kpi-title">Offers Accepted</div>
-                            <div class="kpi-value">14</div>
-                            <div class="kpi-trend down"><i class="fa-solid fa-arrow-down"></i> -2 <span class="kpi-subtext">since August</span></div>
-                        </div>
-                        <div class="kpi-card">
-                            <div class="kpi-title">Avg Time to Hire</div>
-                            <div class="kpi-value">24d</div>
-                            <div class="kpi-trend up"><i class="fa-solid fa-arrow-down"></i> -3d <span class="kpi-subtext">improving</span></div>
+                        <div class="col-12 col-xl-auto ms-xl-auto d-flex align-items-end justify-content-xl-end mt-2 mt-xl-0">
+                            <button id="exportSnapshotBtn" type="button" class="btn btn-sm btn-primary">
+                                <i class="fa-solid fa-file-export me-1"></i>Export Snapshot
+                            </button>
                         </div>
                     </div>
+                </section>
 
-                    <!-- 2. EXECUTION GRID (Left: Pipeline & Approvals | Right: Action & Tasks) -->
-                    <div class="execution-grid">
-                        
-                        <!-- Left Column (Main Focus) -->
-                        <div>
-                            <!-- Pipeline Performance Funnel -->
-                            <div class="panel" style="margin-bottom: 1.5rem;">
-                                <div class="panel-header">
-                                    <div class="panel-title"><i class="fa-solid fa-filter text-primary"></i> Pipeline Performance</div>
-                                    <select class="action-btn" style="border:none; background:transparent"><option>All Departments</option></select>
-                                </div>
-                                <div class="panel-body">
-                                    <div class="pipeline-wrapper">
-                                        <div class="pipeline-stage">
-                                            <div class="pipeline-box">
-                                                <div class="stage-count">845</div>
-                                                <div class="stage-name">Applied</div>
-                                            </div>
-                                            <div class="pipeline-connector"></div>
-                                        </div>
-                                        <div class="pipeline-stage">
-                                            <div class="pipeline-box active">
-                                                <div class="stage-count">240</div>
-                                                <div class="stage-name">Screening</div>
-                                                <div class="conversion-rate">28% Conv.</div>
-                                            </div>
-                                            <div class="pipeline-connector"></div>
-                                            <div class="drop-off-rate"><i class="fa-solid fa-caret-down"></i> 72% Drop</div>
-                                        </div>
-                                        <div class="pipeline-stage">
-                                            <div class="pipeline-box">
-                                                <div class="stage-count">95</div>
-                                                <div class="stage-name">Interview</div>
-                                                <div class="conversion-rate">39% Conv.</div>
-                                            </div>
-                                            <div class="pipeline-connector"></div>
-                                            <div class="drop-off-rate"><i class="fa-solid fa-caret-down"></i> 61% Drop</div>
-                                        </div>
-                                        <div class="pipeline-stage">
-                                            <div class="pipeline-box">
-                                                <div class="stage-count">18</div>
-                                                <div class="stage-name">Offer</div>
-                                                <div class="conversion-rate">18% Conv.</div>
-                                            </div>
-                                            <div class="pipeline-connector"></div>
-                                            <div class="drop-off-rate"><i class="fa-solid fa-caret-down"></i> 82% Drop</div>
-                                        </div>
-                                        <div class="pipeline-stage">
-                                            <div class="pipeline-box">
-                                                <div class="stage-count">14</div>
-                                                <div class="stage-name">Hired</div>
-                                                <div class="conversion-rate">77% Acc.</div>
-                                            </div>
-                                        </div>
-                                    </div>
+                <div class="container-fluid section-space">
+                    <section id="section-hiring-pulse" class="story-section">
+                        <div class="section-header">
+                            <h2><span class="section-index">1</span> Hiring Pulse</h2>
+                            <p>What is happening right now in hiring operations.</p>
+                        </div>
+                        <div id="hiringPulseGrid" class="row g-3"></div>
+                    </section>
+
+                    <section id="section-journey" class="story-section journey-hero">
+                        <div class="section-header">
+                            <h2><span class="section-index">2</span> Hiring Journey Funnel</h2>
+                            <p>Where the pipeline stands from requisition demand to final hire.</p>
+                        </div>
+                        <div class="full-journey-rail mb-3">
+                            <span>Requisition</span><i class="fa-solid fa-chevron-right"></i>
+                            <span>Approval</span><i class="fa-solid fa-chevron-right"></i>
+                            <span>Sourcing</span><i class="fa-solid fa-chevron-right"></i>
+                            <span>Screening</span><i class="fa-solid fa-chevron-right"></i>
+                            <span>Interview</span><i class="fa-solid fa-chevron-right"></i>
+                            <span>Offer</span><i class="fa-solid fa-chevron-right"></i>
+                            <span>Approval</span><i class="fa-solid fa-chevron-right"></i>
+                            <span>Onboarding</span>
+                        </div>
+                        <div id="funnelCards" class="row g-3 mb-3"></div>
+                        <div class="card shadow-soft border-0">
+                            <div class="card-body chart-body-lg">
+                                <canvas id="journeyVolumeChart"></canvas>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="section-bottleneck" class="story-section">
+                        <div class="section-header">
+                            <h2><span class="section-index">3</span> Bottleneck Detector</h2>
+                            <p>What is going wrong and where candidates are getting stuck.</p>
+                        </div>
+                        <div id="bottleneckGrid" class="row g-3"></div>
+                    </section>
+
+                    <section id="section-action-center" class="story-section">
+                        <div class="section-header">
+                            <h2><span class="section-index">4</span> Action Center</h2>
+                            <p>Immediate execution queue for recruiting admins.</p>
+                        </div>
+                        <div class="card shadow-soft border-0">
+                            <div class="card-body p-0">
+                                <div id="actionCenterList"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="section-req-intel" class="story-section">
+                        <div class="section-header">
+                            <h2><span class="section-index">5</span> Requisition Intelligence</h2>
+                            <p>Why demand and approvals shape downstream pipeline velocity.</p>
+                        </div>
+                        <div class="card shadow-soft border-0">
+                            <div class="table-responsive">
+                                <table class="table req-table align-middle mb-0">
+                                    <thead>
+                                        <tr>
+                                            <th>Job Title</th>
+                                            <th>Hiring Manager</th>
+                                            <th>Approval Status</th>
+                                            <th>Assigned Recruiter</th>
+                                            <th>No. of Candidates</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="requisitionTableBody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="section-candidate-flow" class="story-section">
+                        <div class="section-header">
+                            <h2><span class="section-index">6</span> Candidate Flow Insights</h2>
+                            <p>Why volume quality and source mix influence throughput.</p>
+                        </div>
+                        <div class="row g-3">
+                            <div class="col-12 col-lg-4">
+                                <div class="card shadow-soft border-0 h-100">
+                                    <div class="card-header custom-card-header">Candidates by Source</div>
+                                    <div class="card-body chart-body-sm"><canvas id="sourcePieChart"></canvas></div>
                                 </div>
                             </div>
-
-                            <!-- Requisition & Approval Tracker -->
-                            <div class="panel">
-                                <div class="panel-header">
-                                    <div class="panel-title"><i class="fa-solid fa-file-signature text-success"></i> Requisition Approvals</div>
-                                    <button class="action-btn">View All</button>
+                            <div class="col-12 col-lg-4">
+                                <div class="card shadow-soft border-0 h-100">
+                                    <div class="card-header custom-card-header">Candidates by Stage</div>
+                                    <div class="card-body chart-body-sm"><canvas id="stageBarChart"></canvas></div>
                                 </div>
-                                <div class="panel-body" style="padding: 0">
-                                    <table class="data-table">
-                                        <thead>
-                                            <tr>
-                                                <th>Requisition / Role</th>
-                                                <th>Hiring Manager</th>
-                                                <th>Assigned To</th>
-                                                <th>Status</th>
-                                                <th>Action</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            <tr>
-                                                <td><div class="fw-bold text-primary">REQ-1042</div><div style="font-size: 0.75rem">Sr. Frontend Eng</div></td>
-                                                <td>Vikram Sharma</td>
-                                                <td>Amit Kumar</td>
-                                                <td><span class="status-badge pending">Manager Approval</span></td>
-                                                <td><button class="action-btn">Nudge</button></td>
-                                            </tr>
-                                            <tr>
-                                                <td><div class="fw-bold text-primary">REQ-1045</div><div style="font-size: 0.75rem">Product Designer</div></td>
-                                                <td>Priya Patel</td>
-                                                <td>Neha Singh</td>
-                                                <td><span class="status-badge approved">Approved</span></td>
-                                                <td><button class="action-btn">Publish</button></td>
-                                            </tr>
-                                            <tr>
-                                                <td><div class="fw-bold text-primary">REQ-1048</div><div style="font-size: 0.75rem">QA Lead</div></td>
-                                                <td>Rahul Dev</td>
-                                                <td>Unassigned</td>
-                                                <td><span class="status-badge rejected">Budget Blocked</span></td>
-                                                <td><button class="action-btn">Review</button></td>
-                                            </tr>
-                                        </tbody>
-                                    </table>
+                            </div>
+                            <div class="col-12 col-lg-4">
+                                <div class="card shadow-soft border-0 h-100">
+                                    <div class="card-header custom-card-header">Candidates by Recruiter</div>
+                                    <div class="card-body chart-body-sm"><canvas id="recruiterBarChart"></canvas></div>
                                 </div>
                             </div>
                         </div>
+                    </section>
 
-                        <!-- Right Column (Sidebar Widgets) -->
-                        <div>
-                            <!-- ACTION CENTER (Highest Priority) -->
-                            <div class="panel action-center" style="margin-bottom: 1.5rem;">
-                                <div class="panel-header">
-                                    <div class="panel-title"><i class="fa-solid fa-bolt text-warning"></i> Action Center</div>
-                                </div>
-                                <div class="panel-body" style="padding: 1rem;">
-                                    <div class="action-list">
-                                        <div class="action-item critical">
-                                            <div class="action-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
-                                            <div class="action-details">
-                                                <div class="action-title">Feedback Overdue</div>
-                                                <div class="action-meta">2 Candidates • Interviwed 48h ago</div>
-                                            </div>
-                                            <button class="action-btn">Follow up</button>
-                                        </div>
-                                        <div class="action-item warning">
-                                            <div class="action-icon"><i class="fa-regular fa-clock"></i></div>
-                                            <div class="action-details">
-                                                <div class="action-title">Interviews Pending</div>
-                                                <div class="action-meta">5 Candidates in 'To Schedule'</div>
-                                            </div>
-                                            <button class="action-btn">Schedule</button>
-                                        </div>
-                                        <div class="action-item info">
-                                            <div class="action-icon"><i class="fa-solid fa-file-invoice"></i></div>
-                                            <div class="action-details">
-                                                <div class="action-title">Offer Negotiation</div>
-                                                <div class="action-meta">Karthik R. • SDE II</div>
-                                            </div>
-                                            <button class="action-btn">Review</button>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Interview Timiline -->
-                            <div class="panel">
-                                <div class="panel-header">
-                                    <div class="panel-title"><i class="fa-regular fa-calendar-check text-info"></i> Today's Interviews</div>
-                                </div>
-                                <div class="panel-body" style="padding: 1rem 1.5rem">
-                                    <div class="timeline">
-                                        <div class="timeline-event today">
-                                            <div class="timeline-time">11:00 AM</div>
-                                            <div class="timeline-card">
-                                                <div class="timeline-card-title">Anjali Verma <span class="badge badge-success float-end rounded" style="font-size:0.6rem; padding: 0.1rem 0.3rem">Ongoing</span></div>
-                                                <div class="timeline-card-subtitle">L1 Tech • Panel: Vikram S.</div>
-                                            </div>
-                                        </div>
-                                        <div class="timeline-event rescheduled">
-                                            <div class="timeline-time">02:30 PM</div>
-                                            <div class="timeline-card">
-                                                <div class="timeline-card-title">Rohan Gupta</div>
-                                                <div class="timeline-card-subtitle text-warning fw-bold"><i class="fa-solid fa-clock-rotate-left"></i> Rescheduled to Tomorrow</div>
-                                            </div>
-                                        </div>
-                                        <div class="timeline-event">
-                                            <div class="timeline-time">04:00 PM</div>
-                                            <div class="timeline-card">
-                                                <div class="timeline-card-title">Sneha Iyer</div>
-                                                <div class="timeline-card-subtitle">HR Round • Panel: Amit K.</div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
+                    <section id="section-interview-health" class="story-section">
+                        <div class="section-header">
+                            <h2><span class="section-index">7</span> Interview Health</h2>
+                            <p>Interview scheduling and feedback quality control.</p>
                         </div>
-                    </div>
-
-                    <!-- 3. SECONDARY DATA ROW (Grid 3) -->
-                    <div class="grid-3">
-                        <!-- Candidate Snapshots -->
-                        <div class="panel">
-                            <div class="panel-header">
-                                <div class="panel-title">Hot Candidates</div>
-                                <button class="action-btn">See All</button>
+                        <div class="row g-3">
+                            <div class="col-12 col-lg-4">
+                                <div class="card shadow-soft border-0 h-100">
+                                    <div class="card-body">
+                                        <div class="metric-title">Interviews Today</div>
+                                        <div class="metric-value" id="interviewsTodayMetric"></div>
+                                        <div class="metric-sub">Scheduled across 3 active panels</div>
+                                    </div>
+                                </div>
                             </div>
-                            <div class="panel-body" style="padding: 1rem">
-                                <div class="candidate-list">
-                                    <div class="candidate-list-item">
-                                        <div class="candidate-info-wrapper">
-                                            <div class="avatar" style="width: 28px; height: 28px; font-size:0.7rem">MD</div>
-                                            <div>
-                                                <div class="candidate-name">Manish Desai</div>
-                                                <div class="candidate-role">SDE II • <span class="status-badge active">Offer Stage</span></div>
-                                            </div>
-                                        </div>
-                                        <button class="icon-btn" style="color:var(--primary)"><i class="fa-solid fa-arrow-right-long"></i></button>
+                            <div class="col-12 col-lg-4">
+                                <div class="card shadow-soft border-0 h-100">
+                                    <div class="card-body">
+                                        <div class="metric-title">Pending Feedback</div>
+                                        <div class="metric-value" id="pendingFeedbackMetric"></div>
+                                        <div class="metric-sub">More than 24 hours old</div>
                                     </div>
-                                    <div class="candidate-list-item">
-                                        <div class="candidate-info-wrapper">
-                                            <div class="avatar" style="width: 28px; height: 28px; font-size:0.7rem; background: var(--success)">PS</div>
-                                            <div>
-                                                <div class="candidate-name">Priya Singh</div>
-                                                <div class="candidate-role">UX Lead • <span class="status-badge pending">Final Round</span></div>
-                                                <div class="star-rating"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i></div>
-                                            </div>
-                                        </div>
-                                        <button class="icon-btn" style="color:var(--primary)"><i class="fa-solid fa-arrow-right-long"></i></button>
+                                </div>
+                            </div>
+                            <div class="col-12 col-lg-4">
+                                <div class="card shadow-soft border-0 h-100">
+                                    <div class="card-body">
+                                        <div class="metric-title">Avg Feedback Turnaround</div>
+                                        <div class="metric-value" id="feedbackTatMetric"></div>
+                                        <div class="metric-sub">Target: under 18 hours</div>
                                     </div>
-                                    <div class="candidate-list-item">
-                                        <div class="candidate-info-wrapper">
-                                            <div class="avatar" style="width: 28px; height: 28px; font-size:0.7rem; background: var(--info)">AK</div>
-                                            <div>
-                                                <div class="candidate-name">Arjun Kapoor</div>
-                                                <div class="candidate-role">Product Mgr • <span class="status-badge" style="background:var(--gray-200)">Screening</span></div>
-                                            </div>
-                                        </div>
-                                        <button class="icon-btn" style="color:var(--primary)"><i class="fa-solid fa-arrow-right-long"></i></button>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div class="card shadow-soft border-0">
+                                    <div class="card-header custom-card-header">Interview Timeline</div>
+                                    <div class="card-body">
+                                        <div id="interviewTimeline" class="timeline-list"></div>
                                     </div>
                                 </div>
                             </div>
                         </div>
+                    </section>
 
-                        <!-- Vendor / Source Insight (Indian Edge) -->
-                        <div class="panel">
-                            <div class="panel-header">
-                                <div class="panel-title">Source Insights <i class="fa-solid fa-circle-question text-muted" style="font-size:0.75rem; margin-left:0.5rem"></i></div>
-                            </div>
-                            <div class="panel-body" style="display:flex; flex-direction:column;">
-                                <div class="chart-container-sm" style="height: 160px; margin-bottom: 1.5rem">
-                                    <canvas id="sourceChart"></canvas>
-                                </div>
-                                <div style="border-top: 1px solid var(--gray-100); padding-top: 1rem;">
-                                    <div class="progress-meta"><span>Naukri.com (Portal)</span><span class="fw-bold">35%</span></div>
-                                    <div class="progress-bar-bg"><div class="progress-bar-fill" style="width: 35%"></div></div>
-                                    
-                                    <div class="progress-meta"><span>ABC Consultants (Vendor)</span><span class="fw-bold text-danger">10%</span></div>
-                                    <div class="progress-bar-bg" style="margin-bottom:0"><div class="progress-bar-fill" style="width: 10%; background: var(--danger)"></div></div>
-                                </div>
-                            </div>
+                    <section id="section-offer-pipeline" class="story-section">
+                        <div class="section-header">
+                            <h2><span class="section-index">8</span> Offer Pipeline</h2>
+                            <p>Conversion from interview closure to accepted offer.</p>
                         </div>
+                        <div id="offerPipelineGrid" class="row g-3"></div>
+                    </section>
 
-                        <!-- Recruiter Performance & Activity -->
-                        <div class="panel">
-                            <div class="panel-header">
-                                <div class="panel-title">Team Activity</div>
-                            </div>
-                            <div class="panel-body activity-feed" style="overflow-y:auto; padding: 1rem">
-                                <div class="timeline">
-                                    <div class="feed-item">
-                                        <div class="feed-icon"><i class="fa-solid fa-user-check text-success"></i></div>
-                                        <div class="feed-content">
-                                            <span class="feed-user">Neha Singh</span> offered <span class="fw-bold">Manish Desai</span>.
-                                            <span class="feed-time">10 mins ago</span>
-                                        </div>
-                                    </div>
-                                    <div class="feed-item">
-                                        <div class="feed-icon"><i class="fa-solid fa-calendar-plus text-primary"></i></div>
-                                        <div class="feed-content">
-                                            <span class="feed-user">Amit Kumar</span> scheduled interview with <span class="fw-bold">Anjali Verma</span>.
-                                            <span class="feed-time">1 hr ago</span>
-                                        </div>
-                                    </div>
-                                    <div class="feed-item">
-                                        <div class="feed-icon"><i class="fa-solid fa-file-signature text-warning"></i></div>
-                                        <div class="feed-content">
-                                            <span class="feed-user">Vikram Sharma</span> approved requisition <span class="text-primary">REQ-1045</span>.
-                                            <span class="feed-time">2 hrs ago</span>
-                                        </div>
-                                    </div>
-                                    <div class="feed-item">
-                                        <div class="feed-icon"><i class="fa-solid fa-user-xmark text-danger"></i></div>
-                                        <div class="feed-content">
-                                            <span class="feed-user">System</span> auto-rejected 5 candidates for REQ-1048.
-                                            <span class="feed-time">Yesterday</span>
-                                        </div>
+                    <section id="section-onboarding" class="story-section">
+                        <div class="section-header">
+                            <h2><span class="section-index">9</span> Onboarding Status</h2>
+                            <p>Final story outcome from accepted offer to joining readiness.</p>
+                        </div>
+                        <div class="row g-3">
+                            <div class="col-12 col-lg-4"><div class="card shadow-soft border-0 h-100"><div class="card-body"><div class="metric-title">Candidates Joined</div><div id="joinedCount" class="metric-value"></div></div></div></div>
+                            <div class="col-12 col-lg-4"><div class="card shadow-soft border-0 h-100"><div class="card-body"><div class="metric-title">Onboarding In Progress</div><div id="onboardingInProgressCount" class="metric-value"></div></div></div></div>
+                            <div class="col-12 col-lg-4"><div class="card shadow-soft border-0 h-100"><div class="card-body"><div class="metric-title">Documents Pending</div><div id="documentsPendingCount" class="metric-value"></div></div></div></div>
+                            <div class="col-12">
+                                <div class="card shadow-soft border-0">
+                                    <div class="card-header custom-card-header">Onboarding Checklist Queue</div>
+                                    <div class="card-body p-0">
+                                        <div id="onboardingQueueList"></div>
                                     </div>
                                 </div>
                             </div>
                         </div>
+                    </section>
 
-                    </div>
+                    <section id="section-trends" class="story-section">
+                        <div class="section-header">
+                            <h2><span class="section-index">10</span> Trend and Performance Analytics</h2>
+                            <p>Are we improving over time and where execution quality differs.</p>
+                        </div>
+                        <div class="row g-3">
+                            <div class="col-12 col-lg-6">
+                                <div class="card shadow-soft border-0 h-100">
+                                    <div class="card-header custom-card-header">Hiring Trend</div>
+                                    <div class="card-body chart-body-md"><canvas id="hiringTrendChart"></canvas></div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-lg-6">
+                                <div class="card shadow-soft border-0 h-100">
+                                    <div class="card-header custom-card-header">Time to Hire Trend</div>
+                                    <div class="card-body chart-body-md"><canvas id="timeToHireTrendChart"></canvas></div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-lg-6">
+                                <div class="card shadow-soft border-0 h-100">
+                                    <div class="card-header custom-card-header">Source Performance</div>
+                                    <div class="card-body chart-body-md"><canvas id="sourcePerformanceChart"></canvas></div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-lg-6">
+                                <div class="card shadow-soft border-0 h-100">
+                                    <div class="card-header custom-card-header">Recruiter Performance</div>
+                                    <div class="card-body chart-body-md"><canvas id="recruiterPerformanceChart"></canvas></div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="section-activity-feed" class="story-section mb-4">
+                        <div class="section-header">
+                            <h2><span class="section-index">11</span> Activity Feed</h2>
+                            <p>Real-time visibility into approvals, movement, and recruiter actions.</p>
+                        </div>
+                        <div class="card shadow-soft border-0">
+                            <div class="card-body p-0">
+                                <div class="activity-feed-scroll">
+                                    <div id="activityFeedList"></div>
+                                </div>
+                                <div class="activity-feed-controls">
+                                    <div class="rows-per-page">
+                                        <label for="activityFeedRowsPerPageSelect">Rows per page:</label>
+                                        <select id="activityFeedRowsPerPageSelect" class="form-select">
+                                            <option value="5">5</option>
+                                            <option value="10">10</option>
+                                            <option value="15">15</option>
+                                            <option value="20">20</option>
+                                        </select>
+                                    </div>
+                                    <div class="pagination-controls">
+                                        <button id="activityFeedPrevBtn" class="btn btn-sm btn-outline-secondary">Previous</button>
+                                        <span id="activityFeedPageInfo" class="page-info">Page 1 of 1</span>
+                                        <button id="activityFeedNextBtn" class="btn btn-sm btn-outline-secondary">Next</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
                 </div>
-
             </main>
         </div>
     </form>
 
-    <!-- Chart JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script src="script.js"></script>
+    <script src="script.js?v=20260331-8"></script>
 </body>
 </html>
